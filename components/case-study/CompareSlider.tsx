@@ -48,23 +48,24 @@ export default function CompareSlider({ before, after, rangeLabel, hint }: Props
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-small">{hint}</p>
+      <p className="text-center text-small">{hint}</p>
       <div
         className="relative mx-auto w-full overflow-hidden border border-line"
         style={{
           aspectRatio: `${before.src.width} / ${before.src.height}`,
-          // Imágenes verticales (pantallas de móvil): el marco no pasa del 85 %
-          // del alto de la ventana, así se ve entero sin hacer scroll.
-          maxWidth: `min(100%, calc(85svh * ${before.src.width} / ${before.src.height}))`,
+          // Tamaño contenido: la comparación se lee mejor de un vistazo que a
+          // pantalla completa. Máx. 44rem de ancho y 60 % del alto de la ventana
+          // (las capturas verticales de móvil quedan enteras, sin scroll).
+          maxWidth: `min(100%, 44rem, calc(60svh * ${before.src.width} / ${before.src.height}))`,
         }}
       >
-        <Image src={before.src} alt={before.alt} placeholder="blur" fill sizes="(min-width: 72rem) 72rem, 100vw" className="object-cover object-top" />
+        <Image src={before.src} alt={before.alt} placeholder="blur" fill sizes="(min-width: 44rem) 44rem, 100vw" className="object-cover object-top" />
         <Image
           src={after.src}
           alt={after.alt}
           placeholder="blur"
           fill
-          sizes="(min-width: 72rem) 72rem, 100vw"
+          sizes="(min-width: 44rem) 44rem, 100vw"
           className="object-cover object-top"
           style={{ clipPath: `inset(0 0 0 ${position}%)` }}
         />
@@ -76,7 +77,7 @@ export default function CompareSlider({ before, after, rangeLabel, hint }: Props
           {after.label}
         </span>
       </div>
-      <label className="flex flex-wrap items-center gap-4 text-small">
+      <label className="mx-auto flex w-full max-w-[44rem] flex-wrap items-center gap-4 text-small">
         <span>{rangeLabel}</span>
         <input
           type="range"
