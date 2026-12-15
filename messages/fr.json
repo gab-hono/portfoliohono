@@ -379,7 +379,7 @@
     },
     "cityson": {
       "title": "CitySon",
-      "description": "Une carte sonore de Paris\u00A0: chaque pin contient une pièce audio liée à un lieu précis, pensée pour être écoutée sur place. Conçue pour la création sonore et la performance in situ, elle pourrait aussi fonctionner comme un réseau social de sons géolocalisés. Prototype\u00A0: la carte et les pièces sont en ligne\u00A0; la publication est en cours de développement.",
+      "description": "Une carte sonore de Paris\u00A0: chaque pin contient une pièce audio liée à un lieu précis, pensée pour être écoutée sur place. Conçue pour la création sonore et la performance in situ, elle pourrait aussi fonctionner comme un réseau social de sons géolocalisés. Prototype\u00A0: on peut explorer la carte, publier un son et enregistrer des favoris\u00A0; les comptes ne sont pas encore en place.",
       "role": "Projet en solo\u00A0: concept, design et développement",
       "learnMore": {
         "s1": {
@@ -392,11 +392,11 @@
         },
         "s3": {
           "title": "Comment c’est construit.",
-          "body": "Un front en React et une API REST en Express sur PostgreSQL, déployés séparément. Un prototype réalisé en deux semaines\u00A0: aujourd’hui, on peut explorer la carte et ouvrir chaque pièce."
+          "body": "Un front en React et une API REST en Express sur PostgreSQL, déployés séparément. Un prototype réalisé en deux semaines\u00A0: aujourd’hui, on peut explorer la carte, ouvrir chaque pièce, publier un son et enregistrer des favoris."
         },
         "s4": {
           "title": "Et après.",
-          "body": "La publication de sons, l’authentification et les favoris, puis une version React Native\u00A0: c’est une application faite pour être utilisée en marchant dans la ville."
+          "body": "L’authentification, pour que chaque son et chaque liste de favoris soient rattachés à un compte, puis une version React Native\u00A0: c’est une application faite pour être utilisée en marchant dans la ville."
         }
       },
       "alt": {

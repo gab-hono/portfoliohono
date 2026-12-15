@@ -379,7 +379,7 @@
     },
     "cityson": {
       "title": "CitySon",
-      "description": "A sound map of Paris: each pin holds an audio piece tied to a precise place, meant to be heard on site. Designed for site-specific sound art and performance, it could also work as a social network for located sounds. Prototype: the map and the pieces are live; posting is in progress.",
+      "description": "A sound map of Paris: each pin holds an audio piece tied to a precise place, meant to be heard on site. Designed for site-specific sound art and performance, it could also work as a social network for located sounds. Prototype: you can explore the map, post a sound and save favorites; user accounts aren’t in place yet.",
       "role": "Solo project: concept, design and development",
       "learnMore": {
         "s1": {
@@ -392,11 +392,11 @@
         },
         "s3": {
           "title": "How it’s built.",
-          "body": "A React front end and an Express REST API over PostgreSQL, deployed separately. A prototype built in two weeks: today you can explore the map and open each piece."
+          "body": "A React front end and an Express REST API over PostgreSQL, deployed separately. A prototype built in two weeks: today you can explore the map, open each piece, post a sound and save favorites."
         },
         "s4": {
           "title": "Next steps.",
-          "body": "Posting sounds, authentication and favorites, then a React Native version: it’s an app meant to be used while walking through the city."
+          "body": "Authentication, so each sound and each list of favorites belongs to an account, then a React Native version: it’s an app meant to be used while walking through the city."
         }
       },
       "alt": {
