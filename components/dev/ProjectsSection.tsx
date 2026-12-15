@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import SectionTitle from "@/components/ui/SectionTitle";
 import ExternalLink from "@/components/ui/ExternalLink";
 import Dialog from "@/components/ui/Dialog";
+import { Link } from "@/i18n/navigation";
 import { devProjects } from "@/data/projects";
 
 /*
@@ -89,6 +90,13 @@ export default function ProjectsSection() {
                 <li>
                   <ExternalLink href={links.repo}>{tPage("repo")}</ExternalLink>
                 </li>
+                {"caseStudy" in project && project.caseStudy && (
+                  <li>
+                    <Link href={`/dev/${id}`} className={linkLikeClasses}>
+                      {tPage("caseStudy")} →
+                    </Link>
+                  </li>
+                )}
                 <li>
                   <Dialog
                     trigger={tPage("learnMore")}

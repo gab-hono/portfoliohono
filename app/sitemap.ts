@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/data/site";
+import { caseStudyProjects } from "@/data/caseStudies";
 
 /*
  * /sitemap.xml: la lista de páginas para Google.
@@ -12,7 +13,17 @@ import { siteUrl } from "@/data/site";
  * hreflang en el sitemap, y así no hay que tocar las 7 páginas.
  * Si se agrega una página, sumarla a esta lista.
  */
-const paths = ["", "/dev", "/theater", "/sound", "/contact", "/legal", "/privacy"];
+const paths = [
+  "",
+  "/dev",
+  // Una página por case study (/dev/<id>): se suman solas desde data/caseStudies.ts.
+  ...caseStudyProjects.map((project) => `/dev/${project.id}`),
+  "/theater",
+  "/sound",
+  "/contact",
+  "/legal",
+  "/privacy",
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return paths.flatMap((path) => {

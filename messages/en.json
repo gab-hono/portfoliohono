@@ -173,6 +173,36 @@
       "privacy": "Your details are only used to reply to your message. <privacy>Privacy policy</privacy>"
     }
   },
+  "CaseStudy": {
+    "metadataTitle": "{title} · Case study · Gabriel Hono",
+    "eyebrow": "Case study · Code · {year}",
+    "backToDev": "All code projects",
+    "role": "Role",
+    "stack": "Stack",
+    "links": "Links",
+    "site": "Live site",
+    "repo": "Code",
+    "brief": "Brief",
+    "process": "Process",
+    "stepsNav": "Process steps",
+    "reconstitution": "Reconstitution: redrawn after the project",
+    "compare": {
+      "title": "Before → after",
+      "before": "Before",
+      "after": "After"
+    },
+    "decisions": "Decisions, and why",
+    "results": "Results",
+    "ai": {
+      "title": "Working with AI",
+      "why": "Why start with AI",
+      "helped": "Where it helped",
+      "stopped": "Where it stopped"
+    },
+    "otherProjects": "Other case studies",
+    "previous": "Previous",
+    "next": "Next"
+  },
   "DevPage": {
     "metadata": {
       "title": "Web development · Gabriel Hono",
@@ -197,6 +227,7 @@
       "site": "Visit the site",
       "repo": "Visit the repository",
       "learnMore": "Learn more",
+      "caseStudy": "Case study",
       "role": "Role",
       "stack": "Stack",
       "close": "Close"

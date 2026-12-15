@@ -173,6 +173,36 @@
       "privacy": "Vos données servent uniquement à répondre à votre message. <privacy>Politique de confidentialité</privacy>"
     }
   },
+  "CaseStudy": {
+    "metadataTitle": "{title} · Étude de cas · Gabriel Hono",
+    "eyebrow": "Étude de cas · Code · {year}",
+    "backToDev": "Tous les projets code",
+    "role": "Rôle",
+    "stack": "Stack",
+    "links": "Liens",
+    "site": "Site en ligne",
+    "repo": "Code",
+    "brief": "Brief",
+    "process": "Démarche",
+    "stepsNav": "Étapes de la démarche",
+    "reconstitution": "Reconstitution\u00A0: redessiné après le projet",
+    "compare": {
+      "title": "Avant → après",
+      "before": "Avant",
+      "after": "Après"
+    },
+    "decisions": "Décisions, et pourquoi",
+    "results": "Résultats",
+    "ai": {
+      "title": "Travailler avec l’IA",
+      "why": "Pourquoi commencer par l’IA",
+      "helped": "Où elle a aidé",
+      "stopped": "Où elle s’arrête"
+    },
+    "otherProjects": "Autres études de cas",
+    "previous": "Précédente",
+    "next": "Suivante"
+  },
   "DevPage": {
     "metadata": {
       "title": "Développement web · Gabriel Hono",
@@ -197,6 +227,7 @@
       "site": "Voir le site",
       "repo": "Voir le dépôt",
       "learnMore": "En savoir plus",
+      "caseStudy": "Étude de cas",
       "role": "Rôle",
       "stack": "Stack",
       "close": "Fermer"
