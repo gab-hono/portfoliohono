@@ -4,15 +4,17 @@ import { Link } from "@/i18n/navigation";
 import ExternalLink from "@/components/ui/ExternalLink";
 import type { ProjectImage } from "@/data/projects";
 import { caseStudyProjects, type CaseStudyProject } from "@/data/caseStudies";
+import ProcessStepper from "./ProcessStepper";
+import CompareSlider from "./CompareSlider";
 
 /*
  * Contenido de /dev/<id> (maqueta "Case study /dev", 15 dic 2026).
  * Estructura (imágenes, pasos, links) desde data/projects.ts; todo texto
  * desde messages: Projects.<id>.caseStudy (propio del proyecto) y CaseStudy
  * (etiquetas comunes).
- * Paso 3a: versión estática, legible sin JavaScript (todos los pasos en
- * lista, comparación lado a lado). El stepper y el comparador deslizable
- * llegan en el paso 3b, como mejora encima de esta base.
+ * Componente servidor. Las dos partes interactivas (ProcessStepper,
+ * CompareSlider) son componentes cliente que, sin JavaScript, muestran la
+ * versión estática: todos los pasos en lista, comparación lado a lado.
  */
 
 type Props = { project: CaseStudyProject };
@@ -84,10 +86,13 @@ export default function CaseStudyView({ project }: Props) {
       {/* Process */}
       <section aria-labelledby="cs-process" className={`${sectionClasses} flex flex-col gap-10`}>
         <h2 id="cs-process" className={h2Classes}>{tCs("process")}</h2>
-        <ol className="flex flex-col gap-16">
-          {caseStudy.steps.map((step, i) => (
-            <li
-              key={step.id}
+        <ProcessStepper
+          label={tCs("stepsNav")}
+          steps={caseStudy.steps.map((step, i) => ({
+            id: step.id,
+            label: text(`caseStudy.steps.${step.id}.label`),
+            panel: (
+            <div
               className={`grid items-start gap-6 lg:gap-12 ${step.image ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]" : ""}`}
             >
               {/* Sin imagen: el texto ocupa el ancho de lectura en vez de una columna estrecha. */}
@@ -113,32 +118,30 @@ export default function CaseStudyView({ project }: Props) {
                   )}
                 </figure>
               )}
-            </li>
-          ))}
-        </ol>
+            </div>
+            ),
+          }))}
+        />
       </section>
 
-      {/* Before → after (estático; deslizable en el paso 3b) */}
+      {/* Before → after: deslizable con JS, lado a lado sin JS (CompareSlider) */}
       {caseStudy.compare && (
         <section aria-labelledby="cs-compare" className={`${sectionClasses} flex flex-col gap-8`}>
           <h2 id="cs-compare" className={h2Classes}>{tCs("compare.title")}</h2>
-          <div className="grid gap-6 md:grid-cols-2">
-            {[
-              { image: caseStudy.compare.before, label: tCs("compare.before") },
-              { image: caseStudy.compare.after, label: tCs("compare.after") },
-            ].map(({ image, label }) => (
-              <figure key={label} className="flex flex-col gap-2">
-                <Image
-                  src={image.src}
-                  alt={alt(image)}
-                  placeholder="blur"
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="h-auto w-full border border-line"
-                />
-                <figcaption className="text-small">{label}</figcaption>
-              </figure>
-            ))}
-          </div>
+          <CompareSlider
+            before={{
+              src: caseStudy.compare.before.src,
+              alt: alt(caseStudy.compare.before),
+              label: tCs("compare.before"),
+            }}
+            after={{
+              src: caseStudy.compare.after.src,
+              alt: alt(caseStudy.compare.after),
+              label: tCs("compare.after"),
+            }}
+            rangeLabel={tCs("compare.range")}
+            hint={tCs("compare.hint")}
+          />
         </section>
       )}
 

@@ -189,7 +189,9 @@
     "compare": {
       "title": "Avant → après",
       "before": "Avant",
-      "after": "Après"
+      "after": "Après",
+      "range": "Position de la comparaison",
+      "hint": "Faites glisser le curseur pour comparer la même vue."
     },
     "decisions": "Décisions, et pourquoi",
     "results": "Résultats",
@@ -344,26 +346,31 @@
         },
         "steps": {
           "content": {
+            "label": "Contenu",
             "date": "3–6 nov.",
             "title": "D’un PDF de 21 pages à des textes pour le web",
             "body": "Son portfolio Canva était pensé pour l’impression. Je l’ai resserré à ce qu’une page peut porter, en citant chaque coupe pour qu’elle vérifie que rien d’important ne se perdait."
           },
           "mockup": {
+            "label": "Maquette",
             "date": "3 nov.",
             "title": "Une maquette avant les photos",
             "body": "Ordinateur (1440 px) et mobile (390 px). Des blocs gris nomment la photo attendue à chaque emplacement\u00A0: la structure a pu être validée pendant qu’elle rassemblait son matériel."
           },
           "art-direction": {
+            "label": "Direction artistique",
             "date": "23–30 nov.",
             "title": "Direction artistique\u00A0: sortir de l’effet gabarit",
             "body": "La première version fonctionnait, mais faisait générique. J’ai testé deux directions\u00A0: A, «\u00A0Papier\u00A0» (claire), et B, «\u00A0Scène\u00A0» (image plein écran, une couleur par œuvre). Elle a choisi B."
           },
           "reviews": {
+            "label": "Relectures",
             "date": "nov. – déc.",
             "title": "Des relectures sur des liens de prévisualisation",
             "body": "Chaque tour avait sa propre prévisualisation Vercel\u00A0: elle pouvait valider sans toucher au site en ligne. Les demandes étaient regroupées, et le dernier tour avait une date fixe."
           },
           "live": {
+            "label": "En ligne",
             "date": "14 déc.",
             "title": "En ligne sur son domaine",
             "body": "Dernier tour appliqué, DNS pointé vers Vercel, site en ligne sur nicolavilander.com."
