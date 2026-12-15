@@ -308,7 +308,105 @@
         "logo": "Logo de MaPiscine avec le slogan «\u00A0Les piscines de Paris, pour tous.tes\u00A0» au-dessus de deux vagues bleues peintes à la main.",
         "pool-detail": "Vue mobile de la fiche d’une piscine\u00A0: Piscine Château Landon, avec son adresse et les labels Ouverte, Accessible PMR et Queer Friendly.",
         "map": "Vue carte sur mobile\u00A0: les piscines de Paris en pins, avec recherche, filtres et bascule liste / carte.",
-        "style-guide": "Guide de style\u00A0: palette principale bleue, couleurs secondaires, échelle typographique Montserrat et icônes de l’application."
+        "style-guide": "Guide de style\u00A0: palette principale bleue, couleurs secondaires, échelle typographique Montserrat et icônes de l’application.",
+        "journeys": "Schéma dessiné à la main\u00A0: cinq personas, chacun·\u200Ce avec un parcours en trois étapes et la valeur que l’application lui apporte.",
+        "flow": "User flow\u00A0: accueil avec carte et liste, recherche et filtres, fiche piscine, puis connexion, favoris et avis. Les étapes orange sont en accès libre, les vertes demandent un compte.",
+        "wireframes": "Wireframes Excalidraw de la page d’accueil\u00A0: vues carte et liste, menu latéral et panneau de filtres.",
+        "charte": "Charte graphique\u00A0: le titre «\u00A0Piscines de Paris\u00A0», les bleus principaux, les couleurs secondaires et l’échelle typographique en Montserrat.",
+        "mockups": "Quatre maquettes Figma\u00A0: accueil avec la carte, fiche piscine, favoris et tableau de bord admin.",
+        "data-model": "Modèle conceptuel de données\u00A0: utilisateur·ice, piscine, bassin, horaires réguliers, horaires d’exception, avis et favori, avec leurs relations.",
+        "app": "Quatre écrans de l’application en ligne\u00A0: liste des piscines, fiche piscine, menu latéral et formulaire d’avis.",
+        "compare-mockup": "Maquette Figma d’une fiche piscine.",
+        "compare-app": "La même fiche piscine dans l’application en ligne."
+      },
+      "caseStudy": {
+        "lead": "Une application web qui rassemble les informations des 42 piscines municipales de Paris, avec une dimension inclusive\u00A0: mon projet de certification RNCP niveau 6, conçu et développé en autonomie, de la recherche utilisateur à la mise en production.",
+        "brief": {
+          "b1": "Les informations sur les piscines sont dispersées sur de multiples pages (paris.fr, sites des piscines), difficiles à comparer et peu adaptées aux besoins spécifiques\u00A0: accessibilité PMR, accueil des personnes queer, ouverture en temps réel.",
+          "b2": "Projet de certification RNCP niveau 6 (Concepteur développeur d’applications), mené en autonomie de janvier à août 2026, sans budget.",
+          "b3": "MVP\u00A0: carte et liste avec filtres, fiches détaillées, comptes, favoris et avis. Le rôle administrateur·ice a été conçu, et son backend développé et testé\u00A0; son interface reste à faire."
+        },
+        "steps": {
+          "research": {
+            "label": "Recherche",
+            "date": "janv. 2026",
+            "title": "Cinq personas, cinq besoins",
+            "body": "Alex, Maïa, Marie, Fernanda et Guillaume\u00A0: cinq personnes aux attentes très différentes envers une piscine publique, de la fiabilité des infos PMR à la découverte des règles. Le parcours de chaque persona a orienté une fonctionnalité."
+          },
+          "flow": {
+            "label": "Parcours",
+            "date": "févr. 2026",
+            "title": "L’accès libre d’abord, un compte seulement pour personnaliser",
+            "body": "Le user flow laisse toute la consultation ouverte sans compte (carte, liste, filtres, fiches) pour réduire les freins à l’entrée. La connexion ajoute seulement les favoris et les avis."
+          },
+          "wireframes": {
+            "label": "Wireframes",
+            "date": "28 févr. – 1er mars",
+            "title": "Des wireframes basse fidélité sur Excalidraw",
+            "body": "Seulement la structure et la navigation, sans couleur ni typographie\u00A0: à ce stade, une modification coûte quelques minutes\u00A0; une fois le front développé, elle peut obliger à refaire plusieurs composants."
+          },
+          "style-guide": {
+            "label": "Charte",
+            "date": "févr. – mars",
+            "title": "Une charte pensée pour la lisibilité",
+            "body": "Montserrat et une esthétique inspirées de paris.fr, site public soumis à des exigences d’accessibilité strictes. Des bleus pour l’eau\u00A0; des couleurs secondaires qui font écho à l’univers queer et servent aussi de badges de statut."
+          },
+          "mockups": {
+            "label": "Maquettes",
+            "date": "mars 2026",
+            "title": "Des maquettes haute fidélité sous Figma",
+            "body": "Accueil avec la carte, fiche piscine, favoris et tableau de bord admin. Elles ont permis de vérifier que la palette restait lisible sur des données réelles (badges, notes, statuts) et ont servi de référence au développement du front."
+          },
+          "data-model": {
+            "label": "Données",
+            "date": "févr. – avr.",
+            "title": "Modéliser les données avant le code",
+            "body": "Sept entités modélisées avec la méthode MERISE, puis traduites en PostgreSQL via Prisma, sans transformation majeure entre le modèle et l’implémentation."
+          },
+          "live": {
+            "label": "En ligne",
+            "date": "août – sept.",
+            "title": "Application en ligne et certification",
+            "body": "Déployée sur Vercel, avec intégration continue sur GitHub Actions\u00A0; présentée à l’examen du titre RNCP niveau 6 en septembre 2026, obtenu."
+          }
+        },
+        "decisions": {
+          "d1": {
+            "title": "Horaires réguliers et exceptions, modélisés à part",
+            "body": "Les piscines suivent deux grilles (scolaire et vacances), plus des fermetures ponctuelles. Séparer les exceptions permet de calculer le statut d’ouverture sans modifier les créneaux de base."
+          },
+          "d2": {
+            "title": "Des équipements détaillés",
+            "body": "Vestiaires mixtes, cabines individuelles, cabine PMR\u00A0: un champ pour chacun, pour des filtres assez précis pour anticiper les conditions d’accueil."
+          },
+          "d3": {
+            "title": "Des avis anonymes, un par personne et par piscine",
+            "body": "L’identifiant de l’auteur·ice reste en base pour la cohérence, mais n’est jamais exposé, pas même à l’admin. Une clé composée permet un seul avis par compte et par piscine, vérifié côté serveur."
+          },
+          "d4": {
+            "title": "La sécurité avant l’interface admin",
+            "body": "Faute de temps, j’ai sécurisé et testé le backend admin plutôt que de laisser une interface à moitié faite."
+          }
+        },
+        "results": {
+          "r1": {
+            "value": "23",
+            "label": "Tests unitaires (Vitest) sur la logique métier la plus critique"
+          },
+          "r2": {
+            "value": "CI",
+            "label": "GitHub Actions à chaque push\u00A0: typage, build et tests"
+          },
+          "r3": {
+            "value": "RNCP 6",
+            "label": "Titre Concepteur développeur d’applications, septembre 2026"
+          }
+        },
+        "ai": {
+          "why": "Sans pair ni mentor technique, je me suis parfois retrouvé·\u200Ce bloqué·\u200Ce, à douter de mes choix.",
+          "helped": "J’ai utilisé Claude pour questionner mes choix, comprendre des concepts nouveaux et organiser le travail, en vérifiant chaque suggestion avant de l’intégrer.",
+          "stopped": "Les décisions techniques sont restées les miennes\u00A0: architecture, modèle de données, ce qu’il fallait tester et ce qui restait hors du MVP."
+        }
       }
     },
     "nicola-vilander": {

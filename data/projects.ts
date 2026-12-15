@@ -5,6 +5,15 @@ import mapiscine01 from "@/assets/images/dev/mapiscine-01.png";
 import mapiscine02 from "@/assets/images/dev/mapiscine-02.png";
 import mapiscine03 from "@/assets/images/dev/mapiscine-03.png";
 import mapiscine04 from "@/assets/images/dev/mapiscine-04.png";
+import mapiscineJourneys from "@/assets/images/dev/mapiscine-journeys.png";
+import mapiscineFlow from "@/assets/images/dev/mapiscine-flow.png";
+import mapiscineWireframes from "@/assets/images/dev/mapiscine-wireframes.png";
+import mapiscineStyleGuide from "@/assets/images/dev/mapiscine-style-guide.jpg";
+import mapiscineMockups from "@/assets/images/dev/mapiscine-mockups.jpg";
+import mapiscineDataModel from "@/assets/images/dev/mapiscine-data-model.png";
+import mapiscineApp from "@/assets/images/dev/mapiscine-app.jpg";
+import mapiscineCompareMockup from "@/assets/images/dev/mapiscine-compare-mockup.jpg";
+import mapiscineCompareApp from "@/assets/images/dev/mapiscine-compare-app.jpg";
 import cityson01 from "@/assets/images/dev/cityson-01.png";
 import cityson02 from "@/assets/images/dev/cityson-02.png";
 import nicolaLive from "@/assets/images/dev/nicola-live.jpg";
@@ -138,6 +147,23 @@ export const devProjects = [
     links: {
       site: "https://ma-piscine.vercel.app",
       repo: "https://github.com/gab-hono/MaPiscine",
+    },
+    caseStudy: {
+      // Material del dossier RNCP (ene.–ago. 2026). Única reconstitución: el
+      // parcours por persona, redibujado en dic. 2026 desde la sección 3.2.
+      steps: [
+        { id: "research", image: { src: mapiscineJourneys, alt: "journeys" }, reconstitution: true },
+        { id: "flow", image: { src: mapiscineFlow, alt: "flow" } },
+        { id: "wireframes", image: { src: mapiscineWireframes, alt: "wireframes" } },
+        { id: "style-guide", image: { src: mapiscineStyleGuide, alt: "charte" } },
+        { id: "mockups", image: { src: mapiscineMockups, alt: "mockups" } },
+        { id: "data-model", image: { src: mapiscineDataModel, alt: "data-model" } },
+        { id: "live", image: { src: mapiscineApp, alt: "app" } },
+      ],
+      compare: {
+        before: { src: mapiscineCompareMockup, alt: "compare-mockup" },
+        after: { src: mapiscineCompareApp, alt: "compare-app" },
+      },
     },
   },
   {

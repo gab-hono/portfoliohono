@@ -50,8 +50,13 @@ export default function CompareSlider({ before, after, rangeLabel, hint }: Props
     <div className="flex flex-col gap-4">
       <p className="text-small">{hint}</p>
       <div
-        className="relative w-full overflow-hidden border border-line"
-        style={{ aspectRatio: `${before.src.width} / ${before.src.height}` }}
+        className="relative mx-auto w-full overflow-hidden border border-line"
+        style={{
+          aspectRatio: `${before.src.width} / ${before.src.height}`,
+          // Imágenes verticales (pantallas de móvil): el marco no pasa del 85 %
+          // del alto de la ventana, así se ve entero sin hacer scroll.
+          maxWidth: `min(100%, calc(85svh * ${before.src.width} / ${before.src.height}))`,
+        }}
       >
         <Image src={before.src} alt={before.alt} placeholder="blur" fill sizes="(min-width: 72rem) 72rem, 100vw" className="object-cover object-top" />
         <Image

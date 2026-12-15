@@ -308,7 +308,105 @@
         "logo": "MaPiscine logo with the tagline “Les piscines de Paris, pour tous.tes” above two hand-painted blue waves.",
         "pool-detail": "Mobile view of a pool page: Piscine Château Landon, with its address and the Open, Wheelchair accessible and Queer Friendly labels.",
         "map": "Mobile map view: Paris pools shown as pins, with search, filters and a list/map toggle.",
-        "style-guide": "Style guide: blue primary palette, secondary colors, Montserrat type scale and the app’s icons."
+        "style-guide": "Style guide: blue primary palette, secondary colors, Montserrat type scale and the app’s icons.",
+        "journeys": "Hand-drawn diagram: five personas, each with a three-step journey and the value the app brings them.",
+        "flow": "User flow: home with map and list, search and filters, pool page, then sign-in, favorites and reviews. Orange steps are open to everyone, green ones need an account.",
+        "wireframes": "Excalidraw wireframes of the home page: map and list views, side menu and filter panel.",
+        "charte": "Style guide: the “Piscines de Paris” title, primary blues, secondary colours and the Montserrat type scale.",
+        "mockups": "Four Figma mockups: home with the map, a pool page, favorites and the admin dashboard.",
+        "data-model": "Conceptual data model: user, pool, basin, regular hours, exception hours, review and favorite, with their relationships.",
+        "app": "Four screens of the live app: list of pools, a pool page, the side menu and the review form.",
+        "compare-mockup": "Figma mockup of a pool page.",
+        "compare-app": "The same pool page in the live app."
+      },
+      "caseStudy": {
+        "lead": "A web app that brings together the information on Paris’s 42 municipal pools, with an inclusive angle: my RNCP level 6 certification project, designed and built on my own, from user research to production.",
+        "brief": {
+          "b1": "Information on the pools is spread across dozens of pages (paris.fr, the pools’ own sites), hard to compare and rarely useful for specific needs: wheelchair access, how queer people are welcomed, whether a pool is open right now.",
+          "b2": "RNCP level 6 certification project (Application Designer and Developer), run on my own from January to August 2026, with no budget.",
+          "b3": "MVP: map and list with filters, detailed pool pages, accounts, favorites and reviews. The admin role was designed and its back end built and tested; its interface is still to come."
+        },
+        "steps": {
+          "research": {
+            "label": "Research",
+            "date": "Jan 2026",
+            "title": "Five personas, five needs",
+            "body": "Alex, Maïa, Marie, Fernanda and Guillaume: five people with very different expectations of a public pool, from reliable wheelchair information to not knowing the rules at all. Each persona’s journey shaped a feature."
+          },
+          "flow": {
+            "label": "Flow",
+            "date": "Feb 2026",
+            "title": "Open access first, an account only to personalise",
+            "body": "The user flow keeps everything you need to consult open without an account (map, list, filters, pool pages), to lower the barrier to entry. Signing in only adds favorites and reviews."
+          },
+          "wireframes": {
+            "label": "Wireframes",
+            "date": "28 Feb – 1 Mar",
+            "title": "Low-fidelity wireframes in Excalidraw",
+            "body": "Structure and navigation only, no colour or type: at this stage a change costs minutes; once the front end is built, it can mean rewriting several components."
+          },
+          "style-guide": {
+            "label": "Style guide",
+            "date": "Feb – Mar",
+            "title": "A style guide built for legibility",
+            "body": "Montserrat and a look inspired by paris.fr, a public site held to strict accessibility requirements. Blues for the water; secondary colours that echo the queer community and double as status badges."
+          },
+          "mockups": {
+            "label": "Mockups",
+            "date": "Mar 2026",
+            "title": "High-fidelity mockups in Figma",
+            "body": "Home with the map, a pool page, favorites and an admin dashboard. They checked that the palette stayed legible on real data (badges, ratings, statuses) and became the reference for the front end."
+          },
+          "data-model": {
+            "label": "Data",
+            "date": "Feb – Apr",
+            "title": "Modelling the data before the code",
+            "body": "Seven entities modelled with the MERISE method, then translated to PostgreSQL through Prisma with no major change between model and implementation."
+          },
+          "live": {
+            "label": "Live",
+            "date": "Aug – Sept",
+            "title": "Live app and certification",
+            "body": "Deployed on Vercel, with continuous integration on GitHub Actions; presented at the RNCP level 6 exam in September 2026, which I passed."
+          }
+        },
+        "decisions": {
+          "d1": {
+            "title": "Regular hours and exceptions, modelled apart",
+            "body": "Pools follow two timetables (school term and holidays) plus one-off closures. Keeping exceptions separate lets the app compute whether a pool is open without touching the base slots."
+          },
+          "d2": {
+            "title": "Detailed equipment fields",
+            "body": "Mixed changing rooms, individual cabins, an accessible cabin: one field each, so filters are precise enough to anticipate how you’ll be welcomed."
+          },
+          "d3": {
+            "title": "Anonymous reviews, one per person and pool",
+            "body": "The author’s id stays in the database for consistency but is never exposed, not even to an admin. A composite key allows one review per user and pool, checked on the server."
+          },
+          "d4": {
+            "title": "Security before the admin interface",
+            "body": "With time running short, I secured and tested the admin back end instead of leaving a half-finished interface."
+          }
+        },
+        "results": {
+          "r1": {
+            "value": "23",
+            "label": "Unit tests (Vitest) on the most critical business logic"
+          },
+          "r2": {
+            "value": "CI",
+            "label": "GitHub Actions on every push: type check, build and tests"
+          },
+          "r3": {
+            "value": "RNCP 6",
+            "label": "Application Designer and Developer certification, September 2026"
+          }
+        },
+        "ai": {
+          "why": "Working without a peer or a technical mentor, I sometimes got stuck and doubted my choices.",
+          "helped": "I used Claude to question my choices, understand new concepts and organise the work, checking every suggestion before using it.",
+          "stopped": "The technical decisions stayed mine: architecture, data model, what to test and what to leave out of the MVP."
+        }
       }
     },
     "nicola-vilander": {
