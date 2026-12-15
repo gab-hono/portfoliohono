@@ -226,6 +226,7 @@
     },
     "projects": {
       "title": "mes projets",
+      "intro": "{count, plural, one {L’un d’eux a} other {# d’entre eux ont}} une étude de cas complète\u00A0: comment j’ai travaillé, pas seulement le résultat.",
       "site": "Voir le site",
       "repo": "Voir le dépôt",
       "learnMore": "En savoir plus",
@@ -284,6 +285,8 @@
     },
     "mapiscine": {
       "title": "MaPiscine",
+      "tag": "Certification RNCP",
+      "summary": "Application web qui rassemble les infos des 42 piscines publiques de Paris, avec des filtres PMR et Queer Friendly. En autonomie, de la recherche utilisateur à la mise en production.",
       "description": "Une application web qui rassemble les informations des 42 piscines municipales de Paris. Carte interactive et liste, avec des filtres d’accessibilité PMR, un label Queer Friendly, les moyens de paiement et le statut d’ouverture en temps réel. Avec un compte, on peut enregistrer ses favoris et laisser des avis.",
       "role": "Projet en solo\u00A0: conception et développement, de la recherche utilisateur au déploiement",
       "learnMore": {
@@ -411,6 +414,8 @@
     },
     "nicola-vilander": {
       "title": "Nícola Vilander-Gajardo",
+      "tag": "Projet client",
+      "summary": "Portfolio d’une page pour une artiste et chercheuse\u00A0: de son PDF de 21 pages à un site en ligne sur son propre domaine, en sept semaines.",
       "description": "Un portfolio d’une page pour une artiste transdisciplinaire et chercheuse chilienne\u00A0: huit œuvres, sa recherche et sa presse, en anglais, pour un public international. En ligne sur son propre domaine.",
       "role": "Projet client, bénévole\u00A0: conception, développement et déploiement",
       "learnMore": {
@@ -515,6 +520,8 @@
     },
     "cityson": {
       "title": "CitySon",
+      "tag": "Prototype",
+      "summary": "Une carte sonore de Paris\u00A0: chaque pin contient une pièce à écouter sur place. Réalisée en deux semaines\u00A0; les comptes sont la prochaine étape.",
       "description": "Une carte sonore de Paris\u00A0: chaque pin contient une pièce audio liée à un lieu précis, pensée pour être écoutée sur place. Conçue pour la création sonore et la performance in situ, elle pourrait aussi fonctionner comme un réseau social de sons géolocalisés. Prototype\u00A0: on peut explorer la carte, publier un son et enregistrer des favoris\u00A0; les comptes ne sont pas encore en place.",
       "role": "Projet en solo\u00A0: concept, design et développement",
       "learnMore": {

@@ -226,6 +226,7 @@
     },
     "projects": {
       "title": "my projects",
+      "intro": "{count, plural, one {One of them has} other {# of them have}} a full case study: how I worked, not only the result.",
       "site": "Visit the site",
       "repo": "Visit the repository",
       "learnMore": "Learn more",
@@ -284,6 +285,8 @@
     },
     "mapiscine": {
       "title": "MaPiscine",
+      "tag": "RNCP certification",
+      "summary": "Web app gathering the info on Paris’s 42 public pools, with wheelchair and Queer Friendly filters. Solo, from user research to production.",
       "description": "A web app that brings together the information on Paris’s 42 municipal swimming pools. Interactive map and list, with filters for wheelchair access, a Queer Friendly label, payment methods and live opening status. With an account, users can save favorites and leave reviews.",
       "role": "Solo project: design and development, from user research to deployment",
       "learnMore": {
@@ -411,6 +414,8 @@
     },
     "nicola-vilander": {
       "title": "Nícola Vilander-Gajardo",
+      "tag": "Client project",
+      "summary": "One-page portfolio for an artist and researcher: from her 21-page PDF to a live site on her own domain, in seven weeks.",
       "description": "A one-page portfolio for a Chilean transdisciplinary artist and researcher: eight works, her research and her press, in English, for an international audience. Live on her own domain.",
       "role": "Client project, pro bono: design, development and deployment",
       "learnMore": {
@@ -515,6 +520,8 @@
     },
     "cityson": {
       "title": "CitySon",
+      "tag": "Prototype",
+      "summary": "A sound map of Paris: each pin holds a piece meant to be heard on site. Built in two weeks; user accounts are next.",
       "description": "A sound map of Paris: each pin holds an audio piece tied to a precise place, meant to be heard on site. Designed for site-specific sound art and performance, it could also work as a social network for located sounds. Prototype: you can explore the map, post a sound and save favorites; user accounts aren’t in place yet.",
       "role": "Solo project: concept, design and development",
       "learnMore": {

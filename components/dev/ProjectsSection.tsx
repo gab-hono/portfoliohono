@@ -5,127 +5,131 @@ import ExternalLink from "@/components/ui/ExternalLink";
 import Dialog from "@/components/ui/Dialog";
 import { Link } from "@/i18n/navigation";
 import { devProjects } from "@/data/projects";
+import { caseStudyProjects } from "@/data/caseStudies";
 
 /*
- * My projects: una fila por proyecto.
- * Desde lg: imagen y texto en 2 columnas, alternando el lado de la imagen
- * (impar = imagen a la derecha). Móvil: imagen arriba, texto abajo.
- * Imagen de borde a borde, en su proporción real (sin recorte).
- * Cada proyecto es un <article> nombrado por su <h3> (aria-labelledby).
- * "Learn more" abre un pop-up (Dialog) con las imágenes y las 4 secciones.
- * /dev?project=<id> abre ese pop-up al cargar (deep link desde la home).
- * Título visible en móvil; desde lg solo para lectores de pantalla.
+ * My projects: una fila por proyecto, en el orden de devProjects
+ * (maqueta "/dev · lista de proyectos", 15 dic 2026).
+ * Fila = miniatura 16:10 · año + etiqueta · título · resumen de una línea ·
+ * stack recortado (4 + "+n").
+ * Con case study: toda la fila es un link a /dev/<id>, con la píldora lima
+ * "Case study →" como señal visible.
+ * Sin case study: "Learn more" abre el pop-up (Dialog) de siempre, más los
+ * links al sitio y al repo. /dev?project=<id> sigue abriendo ese pop-up.
+ * Cada proyecto es un <li> con su <h3>; la miniatura es decorativa (alt="")
+ * porque el título y el resumen ya dicen lo que muestra. El nombre accesible
+ * del link de la fila es "<título> Case study" (aria-labelledby), no la fila entera.
  */
 
 const SECTIONS = ["s1", "s2", "s3", "s4"] as const;
-
-/** Mismo estilo que ExternalLink: "Learn more" es un botón, pero se ve como los links de su fila. */
-const linkLikeClasses = "underline decoration-1 underline-offset-4 hover:decoration-2";
+const STACK_SHOWN = 4;
 
 export default function ProjectsSection() {
   const t = useTranslations("Projects");
   const tPage = useTranslations("DevPage.projects");
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="py-12 lg:py-16">
-      {/* La sección no tiene padding lateral (imágenes de borde a borde): el título lo lleva aparte. */}
-      <div className="mb-8 px-4 sm:px-8 lg:sr-only">
+    <section id="projects" aria-labelledby="projects-title" className="mx-auto max-w-6xl px-4 py-12 sm:px-8 lg:py-16">
+      <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4 border-b border-foreground pb-5">
         <SectionTitle id="projects-title" className="uppercase">
           {tPage("title")}
         </SectionTitle>
+        <p className="max-w-md text-small">{tPage("intro", { count: caseStudyProjects.length })}</p>
       </div>
 
-      {devProjects.map((project, index) => {
-        const { id, images, stack, links } = project;
-        const cover = images[0];
-        const titleId = `project-${id}`;
-        const dialogTitleId = `dialog-${id}`;
+      <ul>
+        {devProjects.map((project) => {
+          const { id, year, images, stack, links } = project;
+          const cover = images[0];
+          const titleId = `project-${id}`;
+          const hasCaseStudy = "caseStudy" in project && Boolean(project.caseStudy);
 
-        // "in" es un type guard: con as const, MaPiscine no tiene la propiedad
-        // status, y project.status sin comprobar daría error de tipos.
-        const isPrototype = "status" in project && project.status === "prototype";
+          // Mismo cast que antes: TypeScript no relaciona el id de un proyecto
+          // con las claves de ESE proyecto ("correlated unions").
+          const key = (k: string) => `${id}.${k}` as Parameters<typeof t>[0];
+          const stackLine =
+            stack.slice(0, STACK_SHOWN).join(" · ") +
+            (stack.length > STACK_SHOWN ? ` · +${stack.length - STACK_SHOWN}` : "");
 
-        // Conversión de tipo: TypeScript no relaciona el id de un proyecto con
-        // los alts de ESE proyecto ("correlated unions") y combina todos con
-        // todos (mapiscine.alt.selected-pin…). Costo: un alt mal escrito no
-        // rompe el build; el comparador de claves sigue revisando en/fr.
-        const altOf = (alt: string) => t(`${id}.alt.${alt}` as Parameters<typeof t>[0]);
-
-        return (
-          <article key={id} aria-labelledby={titleId} className="grid items-center lg:grid-cols-2">
-            <Image
-              src={cover.src}
-              alt={altOf(cover.alt)}
-              placeholder="blur"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className={`h-auto w-full ${index % 2 === 1 ? "lg:order-last" : ""}`}
-            />
-
-            <div className="flex flex-col gap-6 px-4 py-12 sm:px-8 lg:px-16">
-              <div className="flex flex-wrap items-center gap-4">
-                <SectionTitle as="h3" id={titleId}>
-                  {t(`${id}.title`)}
-                </SectionTitle>
-                {isPrototype && (
-                  <span className="rounded-full border border-line px-3 py-1 text-small">
-                    {t("labels.prototype")}
+          const content = (
+            <>
+              <Image
+                src={cover.src}
+                alt=""
+                placeholder="blur"
+                sizes="(min-width: 640px) 16rem, 100vw"
+                className="aspect-16/10 w-full max-w-64 flex-[1_1_12rem] border border-line object-cover"
+              />
+              <div className="flex flex-[999_1_22rem] flex-col gap-2">
+                <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-small">
+                  <span>{year}</span>
+                  <span
+                    className={`rounded-full border px-2.5 text-[0.7rem] tracking-wider uppercase ${
+                      hasCaseStudy ? "border-foreground" : "border-dashed border-foreground"
+                    }`}
+                  >
+                    {t(key("tag"))}
                   </span>
-                )}
+                </p>
+                <h3 id={titleId} className="font-display text-title">
+                  {t(key("title"))}
+                </h3>
+                <p className="max-w-prose text-body">{t(key("summary"))}</p>
+                <p className="text-small opacity-85">{stackLine}</p>
               </div>
+            </>
+          );
 
-              <p className="max-w-prose text-body">{t(`${id}.description`)}</p>
+          if (hasCaseStudy) {
+            return (
+              <li key={id} className="border-b border-line">
+                <Link
+                  href={`/dev/${id}`}
+                  aria-labelledby={`${titleId} ${titleId}-cta`}
+                  className="group flex flex-wrap items-center gap-x-8 gap-y-5 py-6"
+                >
+                  {content}
+                  <span id={`${titleId}-cta`} className="inline-flex min-h-11 flex-none items-center rounded-full bg-(--lime) px-5 font-bold text-(--blue) group-hover:underline">
+                    {tPage("caseStudy")} →
+                  </span>
+                </Link>
+              </li>
+            );
+          }
 
-              {/* <dl>: pares "nombre → valor" (Rol → …, Stack → …). */}
-              <dl className="grid max-w-prose grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-small">
-                <dt>{tPage("role")}</dt>
-                <dd>{t(`${id}.role`)}</dd>
-                <dt>{tPage("stack")}</dt>
-                <dd>{stack.join(", ")}</dd>
-              </dl>
+          const altOf = (alt: string) => t(key(`alt.${alt}`));
+          const dialogTitleId = `dialog-${id}`;
 
-              <ul className="flex flex-wrap gap-x-6 gap-y-2 text-body">
-                <li>
-                  <ExternalLink href={links.site}>{tPage("site")}</ExternalLink>
-                </li>
-                <li>
-                  <ExternalLink href={links.repo}>{tPage("repo")}</ExternalLink>
-                </li>
-                {"caseStudy" in project && project.caseStudy && (
-                  <li>
-                    <Link href={`/dev/${id}`} className={linkLikeClasses}>
-                      {tPage("caseStudy")} →
-                    </Link>
-                  </li>
-                )}
+          return (
+            <li key={id} className="flex flex-wrap items-center gap-x-8 gap-y-5 border-b border-line py-6">
+              {content}
+              <ul className="flex flex-none flex-wrap items-center gap-x-5 gap-y-2 text-body">
                 <li>
                   <Dialog
                     trigger={tPage("learnMore")}
-                    triggerClassName={linkLikeClasses}
+                    triggerClassName="min-h-11 rounded-full border border-foreground px-5"
                     closeLabel={tPage("close")}
                     titleId={dialogTitleId}
                     deepLinkId={id}
                   >
-                    <SectionTitle id={dialogTitleId}>{t(`${id}.title`)}</SectionTitle>
+                    <SectionTitle id={dialogTitleId}>{t(key("title"))}</SectionTitle>
 
                     {/* Fila de imágenes con scroll horizontal. tabIndex: recorrible con las flechas del teclado. */}
                     <ul tabIndex={0} className="flex snap-x gap-4 overflow-x-auto pb-2">
                       {images.map((image) => (
                         <li key={image.alt} className="shrink-0 snap-start">
-                          <Image
-                            src={image.src}
-                            alt={altOf(image.alt)}
-                            sizes="40rem"
-                            className="h-64 w-auto sm:h-80"
-                          />
+                          <Image src={image.src} alt={altOf(image.alt)} sizes="40rem" className="h-64 w-auto sm:h-80" />
                         </li>
                       ))}
                     </ul>
 
+                    <p className="max-w-prose text-body">{t(key("description"))}</p>
+
                     <div className="flex max-w-prose flex-col gap-4 text-body">
                       {SECTIONS.map((section) => (
                         <p key={section}>
-                          <strong>{t(`${id}.learnMore.${section}.title`)}</strong>{" "}
-                          {t.rich(`${id}.learnMore.${section}.body`, {
+                          <strong>{t(key(`learnMore.${section}.title`))}</strong>{" "}
+                          {t.rich(key(`learnMore.${section}.body`), {
                             cite: (chunks) => <cite>{chunks}</cite>,
                           })}
                         </p>
@@ -133,11 +137,17 @@ export default function ProjectsSection() {
                     </div>
                   </Dialog>
                 </li>
+                <li>
+                  <ExternalLink href={links.site}>{tPage("site")}</ExternalLink>
+                </li>
+                <li>
+                  <ExternalLink href={links.repo}>{tPage("repo")}</ExternalLink>
+                </li>
               </ul>
-            </div>
-          </article>
-        );
-      })}
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }
