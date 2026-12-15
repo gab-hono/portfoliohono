@@ -28,8 +28,7 @@ const entries = [
     id: "nicola",
     discipline: "dev",
     year: "2026",
-    // Pendiente: dominio oficial de Nícola cuando exista (ver plan, tarea paralela).
-    href: "https://nicola-vilander-portfolio.vercel.app",
+    href: "https://www.nicolavilander.com",
   },
   {
     kind: "external",
