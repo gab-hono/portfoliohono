@@ -278,6 +278,105 @@
         "style-guide": "Style guide: blue primary palette, secondary colors, Montserrat type scale and the app’s icons."
       }
     },
+    "nicola-vilander": {
+      "title": "Nícola Vilander-Gajardo",
+      "description": "A one-page portfolio for a Chilean transdisciplinary artist and researcher: eight works, her research and her press, in English, for an international audience. Live on her own domain.",
+      "role": "Client project, pro bono: design, development and deployment",
+      "learnMore": {
+        "s1": {
+          "title": "Why.",
+          "body": "Nícola works across opera, theatre and artistic research. Her portfolio was a 21-page PDF made for print; she needed one page she could send anywhere."
+        },
+        "s2": {
+          "title": "Process.",
+          "body": "Scope agreed in writing, texts cut down from her PDF, a mockup before the photos, two art directions, then reviews on preview links. Delivered on the planned date."
+        },
+        "s3": {
+          "title": "A decision.",
+          "body": "The first build looked generic. Her own hand-written signature, one colour per work and open-licensed typefaces gave the site its identity."
+        },
+        "s4": {
+          "title": "Results.",
+          "body": "PageSpeed 98 to 100 on mobile and desktop, contrast checked against WCAG AA, audited with Playwright and axe-core."
+        }
+      },
+      "alt": {
+        "live": "The live site: her name in large serif type over a black-and-white portrait at a piano.",
+        "mockup": "Mockup of the site: a sidebar menu and grey boxes describing the missing photos."
+      },
+      "caseStudy": {
+        "lead": "A one-page portfolio for a Chilean transdisciplinary artist and researcher: from her 21-page PDF to a live site on her own domain, in seven weeks.",
+        "brief": {
+          "b1": "An artist working across opera, theatre and research needed one place to show eight works, her research and her press, in English, for an international audience.",
+          "b2": "Scope agreed in writing before any code: one page, with named exclusions (no CMS, no form, no second language, no maintenance).",
+          "b3": "About 15 hours a week, 26 Oct – 14 Dec 2026. Delivered on the planned date (2 Dec); live on her domain 12 days later."
+        },
+        "steps": {
+          "content": {
+            "date": "3–6 Nov",
+            "title": "From a 21-page PDF to web-length text",
+            "body": "Her Canva portfolio was made for print. I cut it down to what a page can carry, and quoted every cut so she could check nothing important was lost."
+          },
+          "mockup": {
+            "date": "3 Nov",
+            "title": "Mockup before the photos",
+            "body": "Desktop (1440 px) and mobile (390 px). Grey boxes name the photo each slot was waiting for, so the structure could be agreed while she gathered material."
+          },
+          "art-direction": {
+            "date": "23–30 Nov",
+            "title": "Art direction: leaving the template look",
+            "body": "The first build worked but looked generic. I tested two directions: A, “Paper” (light), and B, “Stage” (full-screen hero, one colour per work). She chose B."
+          },
+          "reviews": {
+            "date": "Nov – Dec",
+            "title": "Reviews on preview links",
+            "body": "Each round lived on its own Vercel preview, so she could validate without touching the live site. Requests were grouped, and the last round had a fixed date."
+          },
+          "live": {
+            "date": "14 Dec",
+            "title": "Live on her domain",
+            "body": "Final round applied, DNS pointed to Vercel, site live at nicolavilander.com."
+          }
+        },
+        "decisions": {
+          "d1": {
+            "title": "A written scope with named exclusions",
+            "body": "It made “no” easy later: when an image carousel came up, it was offered as a follow-up instead of slipping in."
+          },
+          "d2": {
+            "title": "Typed content, separate from components",
+            "body": "Texts and photos live in content/*.ts. Post-delivery changes touched almost only those files."
+          },
+          "d3": {
+            "title": "Identity from her own material",
+            "body": "Her hand-written signature, vectorised for the menu; one colour per work; Rosarivo and Schibsted Grotesk, both open-licensed, so she has no font licence to manage."
+          },
+          "d4": {
+            "title": "Accent changed to #FF2A36",
+            "body": "The mockup’s coral failed WCAG AA contrast on black; the new red passes."
+          }
+        },
+        "results": {
+          "r1": {
+            "value": "98–100",
+            "label": "PageSpeed, mobile and desktop, all four categories"
+          },
+          "r2": {
+            "value": "AA",
+            "label": "Contrast checked; audited with Playwright and axe-core"
+          },
+          "r3": {
+            "value": "2 Dec",
+            "label": "Delivered on the planned date"
+          }
+        },
+        "ai": {
+          "why": "This was pro bono work that had to ship fast. Instead of designing the mockup from scratch, I had Claude draft it and spent my own time reworking it.",
+          "helped": "The first mockup, then pairing on the code and the audits, one reviewed step at a time.",
+          "stopped": "The draft looked like every AI-made portfolio. Her signature, one colour per work and the typefaces came from her material and my choices; every change was checked locally and committed by me."
+        }
+      }
+    },
     "cityson": {
       "title": "CitySon",
       "description": "A sound map of Paris: each pin holds an audio piece tied to a precise place, meant to be heard on site. Designed for site-specific sound art and performance, it could also work as a social network for located sounds. Prototype: the map and the pieces are live; posting is in progress.",

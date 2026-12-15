@@ -7,6 +7,8 @@ import mapiscine03 from "@/assets/images/dev/mapiscine-03.png";
 import mapiscine04 from "@/assets/images/dev/mapiscine-04.png";
 import cityson01 from "@/assets/images/dev/cityson-01.png";
 import cityson02 from "@/assets/images/dev/cityson-02.png";
+import nicolaLive from "@/assets/images/dev/nicola-live.jpg";
+import nicolaMockup from "@/assets/images/dev/nicola-mockup.jpg";
 
 import caminamos01 from "@/assets/images/theater/caminamos-01.jpg";
 import caminamos02 from "@/assets/images/theater/caminamos-02.jpg";
@@ -136,6 +138,34 @@ export const devProjects = [
     links: {
       site: "https://ma-piscine.vercel.app",
       repo: "https://github.com/gab-hono/MaPiscine",
+    },
+  },
+  {
+    id: "nicola-vilander",
+    discipline: "dev",
+    year: "2026",
+    images: [
+      { src: nicolaLive, alt: "live" },
+      { src: nicolaMockup, alt: "mockup" },
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Playwright", "axe-core", "Vercel"],
+    links: {
+      site: "https://www.nicolavilander.com",
+      repo: "https://github.com/gab-hono/nicola-vilander-portfolio",
+    },
+    caseStudy: {
+      // Sin imagen por ahora: content, art-direction y reviews (material por exportar).
+      steps: [
+        { id: "content" },
+        { id: "mockup", image: { src: nicolaMockup, alt: "mockup" } },
+        { id: "art-direction" },
+        { id: "reviews" },
+        { id: "live", image: { src: nicolaLive, alt: "live" } },
+      ],
+      compare: {
+        before: { src: nicolaMockup, alt: "mockup" },
+        after: { src: nicolaLive, alt: "live" },
+      },
     },
   },
   {
