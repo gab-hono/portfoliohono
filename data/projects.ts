@@ -67,12 +67,38 @@ type BaseProject = {
   images: ProjectImages;
 };
 
+/**
+ * Un paso del proceso en la página de case study (/dev/<id>).
+ * Textos en messages: Projects.<id>.caseStudy.steps.<step id>.{date,title,body}
+ * y el alt en Projects.<id>.alt.<image.alt>.
+ */
+export type ProcessStep = {
+  id: string;
+  /** Sin imagen: el paso se muestra solo con texto. */
+  image?: ProjectImage;
+  /**
+   * true = imagen rehecha después del proyecto (material original perdido o
+   * redibujado). La página muestra la etiqueta sola: ninguna reconstitución
+   * queda sin marcar.
+   */
+  reconstitution?: boolean;
+};
+
+/** Contenido no textual de un case study. Los textos van en Projects.<id>.caseStudy. */
+export type CaseStudy = {
+  steps: readonly [ProcessStep, ...ProcessStep[]];
+  /** Comparador antes/después con el mismo encuadre (p. ej. maqueta → sitio). */
+  compare?: { before: ProjectImage; after: ProjectImage };
+};
+
 export type DevProject = BaseProject & {
   discipline: "dev";
   /** Solo si el proyecto no está terminado */
   status?: "prototype";
   stack: readonly string[];
   links: { site: string; repo: string };
+  /** Si existe, el proyecto tiene su página /dev/<id>. */
+  caseStudy?: CaseStudy;
 };
 
 export type GalleryProject = BaseProject & {
